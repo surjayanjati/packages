@@ -1,6 +1,6 @@
 {
   "name": "@flexmantra/auth",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Modular JWT, refresh token, cookie, and Express auth middleware package",
   "type": "module",
   "main": "dist/index.js",
@@ -23,6 +23,7 @@
     "@types/express": "^5.0.0",
     "@types/jsonwebtoken": "^9.0.7",
     "express": "^5.0.0",
+    "mongoose": "^9.0.0",
     "typescript": "^5.7.2"
   }
 }
