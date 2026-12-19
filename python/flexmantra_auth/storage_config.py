@@ -1,6 +1,7 @@
 import asyncio
+import json
 import os
-from typing import Optional
+from typing import Any, Optional
 import boto3
 
 
@@ -33,3 +34,14 @@ class StorageConfig:
             **extra_args,
         )
         return f"https://{self.bucket}.s3.{self.region}.amazonaws.com/{key}"
+
+    async def get_json(self, key: str) -> Any:
+        def _get():
+            resp = self.s3.get_object(Bucket=self.bucket, Key=key)
+            return json.loads(resp["Body"].read().decode("utf-8"))
+
+        return await asyncio.to_thread(_get)
+
+    async def put_json(self, key: str, data: Any) -> str:
+        body = json.dumps(data).encode("utf-8")
+        return await self.upload(body, key, content_type="application/json")
