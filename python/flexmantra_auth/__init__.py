@@ -4,7 +4,9 @@ from .leaky_bucket import LeakyBucketLimiter
 from .mongo_config import MongoConfig
 from .mongo_user_lookup import MongoUserLookup
 from .pinecone_config import PineconeConfig
+from .queue_config import QueueConfig
 from .redis_manager import RedisManager
+from .storage_config import StorageConfig
 from .token_manager import TokenManager
 from .types import DbUserRecord, UserDbLookup, UserTokenPayload
 
@@ -16,7 +18,9 @@ __all__ = [
     "MongoConfig",
     "MongoUserLookup",
     "PineconeConfig",
+    "QueueConfig",
     "RedisManager",
+    "StorageConfig",
     "TokenManager",
     "DbUserRecord",
     "UserDbLookup",
