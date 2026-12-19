@@ -9,6 +9,12 @@ export { StoragePathMapper } from "./storage_path_mapper.js";
 export { QueueMap } from "./queue_map.js";
 export type { QueueBinding } from "./queue_map.js";
 export { RabbitMQConfig } from "./rabbitmq_config.js";
+export { QueuePayloadUtils } from "./queue_payload.js";
+export type {
+    EventEnvelope,
+    ChatCreatedPayload,
+    MealDetectedPayload,
+} from "./queue_payload.js";
 export { RedisManager } from "./redis_manager.js";
 export { LeakyBucketLimiter } from "./leaky_bucket.js";
 export type { LeakyBucketOptions } from "./leaky_bucket.js";

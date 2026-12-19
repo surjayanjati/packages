@@ -6,6 +6,7 @@ from .mongo_user_lookup import MongoUserLookup
 from .pinecone_config import PineconeConfig
 from .queue_config import QueueConfig
 from .queue_map import QueueBinding, QueueMap
+from .queue_payload import EventEnvelope, QueuePayloadUtils
 from .rabbitmq_config import RabbitMQConfig
 from .redis_manager import RedisManager
 from .storage_config import StorageConfig
@@ -24,6 +25,8 @@ __all__ = [
     "QueueConfig",
     "QueueBinding",
     "QueueMap",
+    "QueuePayloadUtils",
+    "EventEnvelope",
     "RabbitMQConfig",
     "RedisManager",
     "StorageConfig",
