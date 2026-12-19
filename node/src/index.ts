@@ -4,6 +4,7 @@ export { AuthMiddleware } from "./auth_middleware.js";
 export { MongoUserLookup } from "./mongo_user_lookup.js";
 export { MongoConfig } from "./mongo_config.js";
 export { PineconeConfig } from "./pinecone_config.js";
+export { StorageConfig } from "./storage_config.js";
 export { RedisManager } from "./redis_manager.js";
 export { LeakyBucketLimiter } from "./leaky_bucket.js";
 export type { LeakyBucketOptions } from "./leaky_bucket.js";
