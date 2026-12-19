@@ -7,6 +7,7 @@ from .pinecone_config import PineconeConfig
 from .queue_config import QueueConfig
 from .redis_manager import RedisManager
 from .storage_config import StorageConfig
+from .storage_path_mapper import StoragePathMapper
 from .token_manager import TokenManager
 from .types import DbUserRecord, UserDbLookup, UserTokenPayload
 
