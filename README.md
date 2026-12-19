@@ -49,3 +49,11 @@ Modular Redis client wrapper and leaky-bucket rate-limiting middleware for FastA
 
 - **`RedisManager(redisUrl)`**: Async Redis helper with `get`, `set`, `delete`, and `incr` methods.
 - **`LeakyBucketLimiter(redisManager, capacity=10, leakRatePerSec=1.0)`**: Tracks per-IP/path water level in Redis and rejects excess bursts with `429 Too Many Requests`.
+
+---
+
+## 6. `MongoConfig` & `PineconeConfig`
+Shared database and vector-store configuration classes.
+
+- **`MongoConfig(mongoUri, dbName?)`**: Connects to MongoDB and exposes `getCollection` / `get_collection` and `close`.
+- **`PineconeConfig(apiKey, indexName)`**: Initializes the Pinecone client and exposes `getIndex` / `get_index`.
