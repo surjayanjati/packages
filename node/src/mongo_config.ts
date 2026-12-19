@@ -1,4 +1,5 @@
 import { MongoClient, Db, Collection, Document } from "mongodb";
+import mongoose from "mongoose";
 
 export class MongoConfig {
     private client: MongoClient;
@@ -30,5 +31,13 @@ export class MongoConfig {
     async close(): Promise<void> {
         await this.client.close();
         this.db = null;
+    }
+
+    async connectMongoose(): Promise<typeof mongoose> {
+        return mongoose.connect(this.mongoUri);
+    }
+
+    async disconnectMongoose(): Promise<void> {
+        await mongoose.disconnect();
     }
 }

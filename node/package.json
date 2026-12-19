@@ -1,6 +1,6 @@
 {
   "name": "@flexmantra/auth",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Modular JWT, refresh token, cookie, and Express auth middleware package",
   "type": "module",
   "main": "dist/index.js",
@@ -16,7 +16,8 @@
     "@pinecone-database/pinecone": "^3.0.0"
   },
   "peerDependencies": {
-    "express": "^4.18.0 || ^5.0.0"
+    "express": "^4.18.0 || ^5.0.0",
+    "mongoose": "^8.0.0 || ^9.0.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
