@@ -14,26 +14,33 @@ class PineconeConfig:
         return self.index
 
     async def upsert_memories(
-        self, records: list[dict[str, Any]], namespace: Optional[str] = None
+        self, records: list[dict[str, Any]], namespace: Optional[str] = None, **kwargs: Any
     ) -> Any:
-        kwargs: dict[str, Any] = {"vectors": records}
+        params: dict[str, Any] = {"vectors": records, **kwargs}
         if namespace is not None:
-            kwargs["namespace"] = namespace
-        return await asyncio.to_thread(self.index.upsert, **kwargs)
+            params["namespace"] = namespace
+        return await asyncio.to_thread(self.index.upsert, **params)
 
     async def query_memories(
         self,
-        vector: list[float],
+        dense_vector: Optional[list[float]] = None,
+        sparse_vector: Optional[dict[str, Any]] = None,
+        vector: Optional[list[float]] = None,
         top_k: int = 5,
         namespace: Optional[str] = None,
         include_metadata: bool = True,
+        **kwargs: Any,
     ) -> Any:
-        kwargs: dict[str, Any] = {
-            "vector": vector,
+        vec = dense_vector if dense_vector is not None else vector
+        params: dict[str, Any] = {
+            "vector": vec,
             "top_k": top_k,
             "include_metadata": include_metadata,
+            **kwargs,
         }
+        if sparse_vector is not None:
+            params["sparse_vector"] = sparse_vector
         if namespace is not None:
-            kwargs["namespace"] = namespace
-        res = await asyncio.to_thread(self.index.query, **kwargs)
+            params["namespace"] = namespace
+        res = await asyncio.to_thread(self.index.query, **params)
         return getattr(res, "matches", res.get("matches", []) if isinstance(res, dict) else [])
