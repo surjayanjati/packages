@@ -6,7 +6,7 @@ export class MongoConfig {
     private db: Db | null = null;
 
     constructor(
-        mongoUri: string,
+        private readonly mongoUri: string,
         private readonly dbName?: string,
     ) {
         if (!mongoUri) {
