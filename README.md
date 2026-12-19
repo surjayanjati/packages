@@ -41,3 +41,11 @@ Express middleware / FastAPI dependencies that verify tokens, optionally check t
 Built-in MongoDB user lookup adapter so any service can verify users against the `users` collection without duplicating `UserModel`.
 
 - **`MongoUserLookup(mongoUri, collectionName="users")`**: Connects to MongoDB and queries `{ user_id }` to return `DbUserRecord` (`id`, `email`, `name`, `premium`, `role`, `isAdmin`, `isActive`). Pass `.lookup` (Node) or the instance itself (Python) as `userLookup` to `AuthMiddleware`.
+
+---
+
+## 5. `RedisManager` & `LeakyBucketLimiter`
+Modular Redis client wrapper and leaky-bucket rate-limiting middleware for FastAPI (`Depends`) and Express.
+
+- **`RedisManager(redisUrl)`**: Async Redis helper with `get`, `set`, `delete`, and `incr` methods.
+- **`LeakyBucketLimiter(redisManager, capacity=10, leakRatePerSec=1.0)`**: Tracks per-IP/path water level in Redis and rejects excess bursts with `429 Too Many Requests`.

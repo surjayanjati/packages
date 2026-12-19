@@ -2,6 +2,9 @@ export { TokenManager } from "./token_manager.js";
 export { CookieManager } from "./cookie_manager.js";
 export { AuthMiddleware } from "./auth_middleware.js";
 export { MongoUserLookup } from "./mongo_user_lookup.js";
+export { RedisManager } from "./redis_manager.js";
+export { LeakyBucketLimiter } from "./leaky_bucket.js";
+export type { LeakyBucketOptions } from "./leaky_bucket.js";
 export type { AuthenticatedRequest } from "./auth_middleware.js";
 export type {
     UserTokenPayload,
