@@ -34,3 +34,10 @@ Express middleware / FastAPI dependencies that verify tokens, optionally check t
 - **`isUser` / `is_user`**: Alias for `authenticate` — ensures the request belongs to a valid, active authenticated user.
 - **`isAdmin` / `is_admin`**: Runs `authenticate` and checks `isAdmin` or `role === "admin"` (from DB record or token), returning `403` if not an admin.
 - **`isPremium` / `is_premium`**: Runs `authenticate` and checks `premium === true` (from DB record or token), returning `403` if not a premium user.
+
+---
+
+## 4. `MongoUserLookup`
+Built-in MongoDB user lookup adapter so any service can verify users against the `users` collection without duplicating `UserModel`.
+
+- **`MongoUserLookup(mongoUri, collectionName="users")`**: Connects to MongoDB and queries `{ user_id }` to return `DbUserRecord` (`id`, `email`, `name`, `premium`, `role`, `isAdmin`, `isActive`). Pass `.lookup` (Node) or the instance itself (Python) as `userLookup` to `AuthMiddleware`.

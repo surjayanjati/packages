@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flexmantra-auth"
-version = "1.0.1"
+version = "1.0.2"
 description = "Modular JWT, refresh token, cookie, and FastAPI auth middleware package"
 requires-python = ">=3.10"
 dependencies = [
     "PyJWT>=2.8.0",
     "fastapi>=0.110.0",
+    "pymongo>=4.6.0",
 ]
 
 [tool.setuptools.packages.find]
