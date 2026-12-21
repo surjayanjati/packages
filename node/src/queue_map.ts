@@ -20,6 +20,22 @@ export class QueueMap {
                 routingKey: "chat.created",
                 bindingKey: "chat.#",
             },
+            {
+                type: "meal",
+                exchange: "flexmantra.events",
+                exchangeType: "topic",
+                queueName: "meal_queue",
+                routingKey: "meal.detect",
+                bindingKey: "meal.#",
+            },
+            {
+                type: "notification",
+                exchange: "flexmantra.events",
+                exchangeType: "topic",
+                queueName: "notification_queue",
+                routingKey: "notification.created",
+                bindingKey: "notification.#",
+            },
             ...extra,
         ];
     }

@@ -23,6 +23,22 @@ class QueueMap:
                 routing_key="chat.created",
                 binding_key="chat.#",
             ),
+            QueueBinding(
+                type="meal",
+                exchange="flexmantra.events",
+                exchange_type="topic",
+                queue_name="meal_queue",
+                routing_key="meal.detect",
+                binding_key="meal.#",
+            ),
+            QueueBinding(
+                type="notification",
+                exchange="flexmantra.events",
+                exchange_type="topic",
+                queue_name="notification_queue",
+                routing_key="notification.created",
+                binding_key="notification.#",
+            ),
             *(extra or []),
         ]
 
