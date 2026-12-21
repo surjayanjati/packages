@@ -49,8 +49,12 @@ export class RabbitMQConfig {
     async consume(
         queueName: string,
         handler: (payload: Record<string, unknown>) => Promise<void>,
+        prefetch?: number,
     ): Promise<void> {
         const ch = await this.connect();
+        if (prefetch && prefetch > 0) {
+            await ch.prefetch(prefetch);
+        }
         await ch.assertQueue(queueName, { durable: true });
         await ch.consume(queueName, async (msg) => {
             if (!msg) return;

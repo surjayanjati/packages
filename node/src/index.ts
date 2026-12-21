@@ -9,6 +9,7 @@ export { StoragePathMapper } from "./storage_path_mapper.js";
 export { QueueMap } from "./queue_map.js";
 export type { QueueBinding } from "./queue_map.js";
 export { RabbitMQConfig } from "./rabbitmq_config.js";
+export { SseManager } from "./sse_converter.js";
 export { QueuePayloadUtils } from "./queue_payload.js";
 export type {
     EventEnvelope,

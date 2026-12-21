@@ -42,4 +42,25 @@ export class RedisManager {
         const c = await this.ensureConnected();
         return c.incr(key);
     }
+
+    async publish(channel: string, message: string): Promise<number> {
+        const c = await this.ensureConnected();
+        return c.publish(channel, message);
+    }
+
+    async subscribe(
+        channel: string,
+        handler: (message: string) => void,
+    ): Promise<() => Promise<void>> {
+        const sub = this.client.duplicate();
+        await sub.connect();
+        await sub.subscribe(channel, handler);
+        return async () => {
+            try {
+                await sub.unsubscribe(channel);
+            } finally {
+                await sub.quit();
+            }
+        };
+    }
 }
